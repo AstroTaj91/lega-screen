@@ -41,8 +41,9 @@ def _post(vp, r):
     return ok, np.sqrt(np.maximum(2 * E, 0)), q, t
 
 
-def best(vinf, alpha, psi, **kw):
-    """Best/worst Earth-relative v-infinity change (m/s) from one Moon flyby.
+def best(vinf, alpha, psi, n_turn=25, n_az=72, **kw):
+    """Best/worst Earth-relative v-infinity change (m/s) from one Moon flyby, over a grid of turn angle and azimuth.
+    gain_max is an UPPER BOUND set by the post-flyby aim cap (q_post_max) and the grid (n_turn, n_az); it is not a flown value.
     vinf km/s; alpha rad (arrival line to Moon); psi rad (Moon-velocity azimuth). Returns dict or None."""
     P = {**DEFAULTS, **kw}; r = P["r_moon"]
     q = solve_periapsis(vinf, alpha, r, P["q_min"], P["q_pre_max"])
@@ -55,7 +56,7 @@ def best(vinf, alpha, psi, **kw):
     dmax = 2 * np.arcsin(1 / (1 + (R_M + P["moon_alt_min"]) * wn**2 / MU_M))
     a0 = np.array([1.0, 0, 0]) if abs(wh[0]) < .9 else np.array([0, 1.0, 0])
     b1 = np.cross(wh, a0); b1 /= np.linalg.norm(b1); b2 = np.cross(wh, b1)
-    d = np.linspace(0, dmax, 25)[:, None]; f = np.linspace(0, 2 * np.pi, 72, endpoint=False)[None, :]
+    d = np.linspace(0, dmax, n_turn)[:, None]; f = np.linspace(0, 2 * np.pi, n_az, endpoint=False)[None, :]
     wp = wn * (np.cos(d)[..., None] * wh + np.sin(d)[..., None] * (np.cos(f)[..., None] * b1 + np.sin(f)[..., None] * b2))
     ok, vi, qp, t = _post(vm + wp, r)
     m = ok & (qp >= P["q_min"]) & (qp <= P["q_post_max"]) & (t >= P["t_min"]) & (t <= P["t_max"])

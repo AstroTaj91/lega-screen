@@ -11,8 +11,8 @@ lega-screen date --kernels naif0012.tls de432s.bsp --arrival-utc 2029-06-21T00:0
 pytest
 ```
 
-Check against the flown case: ESA reconstructed orbit (juice_orbm_000059_240817_240827_v01.bsp) gives +308 m/s; this screen's maximum at the same geometry is about +314 m/s (T1).
+Consistency check against the flown case: ESA's reconstructed orbit (juice_orbm_000059_240817_240827_v01.bsp) gives +308 m/s (ESA states 300). At the same geometry this screen's maximum is about +314 m/s. That maximum is an upper bound that depends on the aim cap (20,000 km) and the search grid: 295 m/s with a 13,300 km cap, 323 m/s with a finer grid. It brackets the flown value; it does not reproduce it.
 
-Limits: ignores the Sun, Earth oblateness and navigation error (ESA reports a large stochastic cost from the roughly 24 h gap); counts one Moon flyby; Earth aim window 6578-20000 km periapsis, Moon altitude at least 100 km, 0.5-3 days between flybys.
+Limits: ignores the Sun, Earth oblateness and navigation error (ESA reports a large stochastic cost from the roughly 24 h gap); counts one Moon flyby; Earth aim window 6578-20000 km periapsis, Moon altitude at least 100 km, 0.5-3 days between flybys (the `date` command narrows this to +/-0.5 d around --moon-lead-days).
 
 Credit: Dietz, Boutonnet and Budnik (ESA/ESOC, EGUsphere-2026-1015) for the JUICE LEGA; Schoenmaekers et al.; Graham et al.; Casalino and Lantoine (2020); Landau et al. (2013). Built with Claude (Anthropic) under the direction of Taj Sarin, Tempus Innovation Corp. MIT licence.

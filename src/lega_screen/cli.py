@@ -11,7 +11,7 @@ def main(argv=None):
     d = sub.add_parser("date", help="gain for an arrival direction on a date, using SPICE kernels")
     d.add_argument("--kernels", nargs="+", required=True, help="LSK and planetary SPK (e.g. naif0012.tls de432s.bsp)")
     d.add_argument("--arrival-utc", required=True, help="Earth periapsis time; Moon taken 1 day earlier")
-    d.add_argument("--vinf", type=float, required=True)
+    d.add_argument("--vinf", type=float, required=True); d.add_argument("--moon-lead-days", type=float, default=1.0, help="Moon flyby this many days before Earth periapsis (flight time window +/-0.5 d)")
     d.add_argument("--direction", type=float, nargs=3, required=True, help="unit-ish v-inf vector, J2000")
     a = ap.parse_args(argv)
     if a.cmd == "check":
@@ -19,9 +19,9 @@ def main(argv=None):
     else:
         import spiceypy as sp
         for k in a.kernels: sp.furnsh(k)
-        t = sp.str2et(a.arrival_utc) - 86400
+        t = sp.str2et(a.arrival_utc) - a.moon_lead_days * 86400
         s = sp.spkezr("301", t, "J2000", "NONE", "399")[0]
         al, ps, rm, vm = geometry_from_state(a.direction, s[:3], s[3:])
-        r = best(a.vinf, al, ps, r_moon=rm, v_moon=vm)
+        r = best(a.vinf, al, ps, r_moon=rm, v_moon=vm, t_min=(a.moon_lead_days - 0.5) * 86400, t_max=(a.moon_lead_days + 0.5) * 86400)
         if r is not None: r.update(alpha_deg=float(np.degrees(al)), psi_deg=float(np.degrees(ps)))
     print(json.dumps(r, indent=2) if r else "no Earth-aimable approach at this geometry (Moon outside the usable cone)")

@@ -13,7 +13,7 @@ ESA flew the first lunar-Earth gravity assist with Juice in August 2024 (Dietz e
 Earth-centred two-body model. The incoming hyperbola must pass through the Moon with Earth periapsis 6578-100000 km; the Moon flyby (altitude >= 100 km) rotates the Moon-relative velocity within the maximum turn angle; the outgoing hyperbola must reach Earth periapsis 6578-20000 km within 0.5-3 days.
 
 ## Validation
-JUICE geometry from ESA's reconstructed orbit file (alpha 10.1 deg, psi 346.9 deg, v-inf 2.99 km/s): screen maximum +314 m/s with the day's Moon distance and speed, flown +308 m/s (kernel), 300 m/s (ESA). Using the mean Moon distance instead gives +285 m/s, so real Moon position changes the result by about 10%. Not yet reproduced in GMAT.
+JUICE geometry from ESA's reconstructed orbit file (alpha 10.1 deg, psi 346.9 deg, v-inf 2.99 km/s): screen maximum +314 m/s with the day's Moon distance and speed; flown +308 m/s (kernel), 300 m/s (ESA). The maximum is an upper bound sensitive to the aim cap and grid (295 to 323 m/s over the variations tried), so this is a bracketing check, not agreement. Using the mean Moon distance and speed gives +285 m/s; the audit showed most of that difference comes from Moon speed, not distance. Not reproduced in GMAT.
 
 ## Limits
 Patched-conic-lite, one case validated, deterministic gain only. Results are T1.
