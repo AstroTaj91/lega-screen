@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: lega-screen
+version: 0.1.0
+authors:
+  - family-names: Sarin
+    given-names: Taj
+    affiliation: Tempus Innovation Corp.
+license: MIT
