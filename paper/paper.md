@@ -7,7 +7,7 @@ status: DRAFT, not submitted
 lega-screen is a small Python package that screens whether a Moon flyby a day before an Earth flyby can raise or lower the Earth-relative arrival speed, and by how much, using the Moon's real position from public SPICE kernels.
 
 ## Statement of need
-ESA flew the first lunar-Earth gravity assist with Juice in August 2024 (Dietz et al.). The paper describes one case; no open tool for screening other arrival geometries was found in a two-pass search (not proof of absence). ESA's search tool is in-house.
+The lunar-Earth gravity assist (LEGA) concept was introduced for Juice by Schoenmaekers et al. (IAC-14), and ESA flew the first one in August 2024 (Dietz et al., EGUsphere-2026-1015). Basso et al. (IAC-24) describe an automatic search that adds LEGAs inside ESA's in-house tools (Godot, WORHP, MIDAS); we found no code release. The concept, the gain figures and full-fidelity search are theirs. Our only claim is a small, open, date-resolved screen using real Moon positions. This rests on a web-only prior-art pass (10 Dec 2026); code repositories (pykep, hapsira, tudatpy, GMAT) and JOSS were not searched, and Schoenmaekers was read as abstract only.
 
 ## Method
 Earth-centred two-body model. The incoming hyperbola must pass through the Moon with Earth periapsis 6578-100000 km; the Moon flyby (altitude >= 100 km) rotates the Moon-relative velocity within the maximum turn angle; the outgoing hyperbola must reach Earth periapsis 6578-20000 km within 0.5-3 days.
